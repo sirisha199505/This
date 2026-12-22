@@ -2,20 +2,28 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useState } from 'react'
 import AnimatedText from '../components/AnimatedText.jsx'
+import FrontOfPack from '../components/FrontOfPack.jsx'
 import StorybookSection from '../components/StorybookSection.jsx'
 import { photos } from '../data/photos.js'
+import { getProduct } from '../data/products.js'
 import { shopTabs } from '../data/shop.js'
 import { openProductById } from '../lib/selection.js'
 
-const Round = ({ label, photo, href, productId }) => {
+const Round = ({ label, note, photo, href, productId }) => {
   const Tag = href ? 'a' : 'button'
   const action = href ? { href } : { type: 'button', onClick: (e) => openProductById(productId, e.currentTarget.firstElementChild) }
   return (
     <Tag {...action} className="group block w-full text-center">
-      <span className="mx-auto block aspect-square w-full max-w-60 lg:max-w-[36svh] overflow-hidden rounded-full bg-berry ring-0 ring-berry ring-offset-4 ring-offset-mustard transition-all duration-300 group-hover:ring-6 group-focus-visible:ring-6">
+      <span className="relative mx-auto block aspect-square w-full max-w-60 lg:max-w-[36svh] overflow-hidden rounded-full bg-berry ring-0 ring-berry ring-offset-4 ring-offset-mustard transition-all duration-300 group-hover:ring-6 group-focus-visible:ring-6">
         <img src={photos[photo]} alt="" width="360" height="360" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 ease-crunch group-hover:rotate-6 group-hover:scale-115" />
+        {productId && (
+          <span className="theme-berry page-colours absolute inset-0 grid place-content-center p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+            <FrontOfPack product={getProduct(productId)} />
+          </span>
+        )}
       </span>
       <span className="mt-4 block text-lg font-extrabold uppercase leading-tight tracking-wide">{label}</span>
+      {note && <span className="block font-semibold">{note}</span>}
     </Tag>
   )
 }

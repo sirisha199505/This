@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion, useMotion } from '../lib/motion.js'
 import { playBreak } from '../lib/sound.js'
-import Button from './Button.jsx'
 import Photo from './Photo.jsx'
 
 const HALVES = [
@@ -29,7 +28,6 @@ const photosReady = (images) => {
 /** The Big Crunch: the chip snaps in two and flies apart while the site fades in behind it. */
 export default function CrunchIntro({ onDone }) {
   const ref = useRef(null)
-  const timeline = useRef(null)
 
   useEffect(() => {
     if (prefersReducedMotion()) onDone()
@@ -40,7 +38,6 @@ export default function CrunchIntro({ onDone }) {
     const side = (i) => HALVES[i].side
     const apart = (i) => side(i) * window.innerWidth
     const tl = gsap.timeline({ paused: true, onComplete: onDone })
-    timeline.current = tl
     tl.set('.intro-chip', { xPercent: (i) => -side(i) * JOINED[HALVES[i].chip] })
       .from('.intro-stage', { scale: 1.35, opacity: 0, duration: 0.4, ease: 'power3.out' })
       // Bend, bend... snap.
@@ -98,9 +95,6 @@ export default function CrunchIntro({ onDone }) {
           />
         ))}
       </div>
-      <Button look="cream" onClick={() => timeline.current?.progress(1)} className="absolute bottom-6 right-6">
-        Skip intro
-      </Button>
     </div>
   )
 }

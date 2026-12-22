@@ -3,7 +3,7 @@ import { getSection, navSections } from '../data/sections.js'
 import { activeSection } from '../lib/scroll.js'
 import { useStore } from '../lib/store.js'
 import Button from './Button.jsx'
-import Icon from './Icon.jsx'
+import CartButton from './CartButton.jsx'
 
 export default function Header() {
   const active = useStore(activeSection)
@@ -25,9 +25,10 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <Button href="#shop" className="min-h-11 px-5 text-base uppercase lg:px-7">
-          Shop Now <Icon name="cart" />
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button href="#shop" className="min-h-11 px-5 text-base uppercase lg:px-7">Shop Now</Button>
+          <CartButton />
+        </div>
       </div>
       <div className="crimp" />
     </header>

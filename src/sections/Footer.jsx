@@ -35,7 +35,7 @@ const Column = ({ title, items, wide }) => (
 export default function Footer() {
   return (
     <StorybookSection id="contact" as="footer" labelledBy="footer-title" className="overflow-hidden px-5 pb-24 pt-10 lg:px-14 lg:pb-6 lg:pt-4">
-      <FloatingIngredients items={[['chip', 60, 4, 80], ['almond', 82, 44, 56], ['makhana', 46, 40, 64]]} className="max-lg:hidden" />
+      <FloatingIngredients items={[['chip', 60, 4, 80], ['makhana', 82, 44, 56], ['makhana', 46, 40, 64]]} className="max-lg:hidden" />
       <div className="relative grid items-end gap-8 lg:grid-cols-[1.6fr_1fr]">
         <div>
           <div id="footer-title">

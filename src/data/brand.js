@@ -4,7 +4,7 @@ export const brand = {
   fullName: 'THIS – Thoda Hatke Indian Snack',
   title: 'THIS – Thoda Hatke Indian Snack | Healthy snacking with a twist',
   description:
-    'THIS makes healthy Indian snacks with a surprising twist: Hatke Shots, Hatke Chips and Hatke Trail Mix. Meet GAJAB and explore the range.',
+    'THIS makes healthy Indian snacks with a surprising twist: roasted makhana, ragi chips, multigrain chips and jowar puffs. Meet GAJAB and explore the range.',
   contact: { email: null, phone: null, address: null },
   social: [
     { label: 'Instagram', url: null },

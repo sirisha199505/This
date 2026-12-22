@@ -28,12 +28,12 @@ For the live build set `SITE_URL` (e.g. `https://example.com`). It adds the cano
 
 Each gap shows as a labelled placeholder on the site until it is filled in.
 
-- [ ] Packet artwork for all 8 products: put files in `public/products/` and set `image` in `products.js`
+- [ ] Price and pack size for each of the 4 products: `price` (rupees) and `packSizes` in `products.js`
+- [ ] Checkout: needs the backend. The cart (`src/lib/cart.js`) stores only product ids and quantities; the backend must look up prices and re-check quantities itself
 - [ ] Ingredients, nutrition, allergens, pack sizes, approved claims
 - [ ] Font files and web licences for THE Wildeast and Mistur Sleuth (Londrina Solid and Caprasimo stand in)
 - [ ] Email, phone, address, social links, privacy policy, terms
 - [ ] Approval of the website copy and of GAJAB's added raised-arm poses
-- [ ] Approval of food claims for the hero badges (No Palm Oil, Protein Rich, Baked Not Fried): add to `heroBadges` in `content.js`
 - [ ] Blog posts (`blogPosts` in `content.js`)
 - [ ] Domain name
 - [ ] A new `public/og.jpg` (social preview) once real packets are in

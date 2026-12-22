@@ -5,6 +5,7 @@ import CrunchIntro from './components/CrunchIntro.jsx'
 import Header from './components/Header.jsx'
 import MobileNavigation from './components/MobileNavigation.jsx'
 import { SnackSprite } from './components/Snacks.jsx'
+import { cartOpen, startCart } from './lib/cart.js'
 import { introRun } from './lib/intro.js'
 import { watchScroll } from './lib/scroll.js'
 import { closeProduct, selection, swapProduct } from './lib/selection.js'
@@ -38,6 +39,17 @@ function ProductDetail() {
   )
 }
 
+const CartPanel = lazy(() => import('./components/CartPanel.jsx'))
+
+function Cart() {
+  const open = useStore(cartOpen)
+  return (
+    <Suspense>
+      <AnimatePresence>{open && <CartPanel key="cart" onClose={() => cartOpen.set(false)} />}</AnimatePresence>
+    </Suspense>
+  )
+}
+
 function Intro() {
   const run = useStore(introRun)
   const [finishedRun, setFinishedRun] = useState(-1)
@@ -48,6 +60,7 @@ function Intro() {
 export default function App() {
   useEffect(watchScroll, [])
   useEffect(prepareSound, [])
+  useEffect(startCart, [])
 
   return (
     <LazyMotion features={motionFeatures} strict>
@@ -70,6 +83,7 @@ export default function App() {
         <ChipLadder />
         <MobileNavigation />
         <ProductDetail />
+        <Cart />
         <Intro />
       </MotionConfig>
     </LazyMotion>

@@ -9,7 +9,7 @@ const H = 520
 const SECONDS = 30
 const MILESTONE = 10
 const BOWL = { width: 150, height: 62, y: H - 78 }
-const SNACKS = ['chip', 'peanut', 'makhana', 'edamame', 'shot']
+const SNACKS = ['chip', 'makhana', 'shot']
 
 /** Turns the page's own snack drawings into images the canvas can draw. */
 const loadSnack = (type) => {

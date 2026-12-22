@@ -6,27 +6,26 @@ export const shopTabs = [
   {
     name: 'Categories',
     items: [
-      { label: 'Hatke Shots', photo: 'roundMakhana', href: '#hatke-shots' },
+      { label: 'Roasted Makhana', photo: 'roundMakhana', href: '#roasted-makhana' },
       { label: 'Hatke Chips', photo: 'roundChips', href: '#hatke-chips' },
-      { label: 'Hatke Trail Mix', photo: 'roundMix1', href: '#hatke-trail-mix' },
+      { label: 'Jowar Puffs', photo: 'roundJowarPuffs', href: '#jowar-puffs' },
     ],
   },
   {
     name: 'Nutrition',
     items: [
-      { label: 'Protein Chips', photo: 'roundChips', productId: 'protein-chips' },
-      { label: 'Protein Mix', photo: 'roundMix3', productId: 'protein-mix' },
-      { label: 'Mega-Omega Mix', photo: 'roundMix4', productId: 'mega-omega-mix' },
-      { label: 'Anti-oxidant Mix', photo: 'roundMix2', productId: 'anti-oxidant-mix' },
-      { label: 'High-Energy Mix', photo: 'roundMix1', productId: 'high-energy-mix' },
+      { label: 'Protein Rich', note: 'Roasted Makhana', photo: 'roundRoastedMakhana', productId: 'roasted-makhana' },
+      { label: 'High Fiber', note: 'Ragi Chips', photo: 'roundRagiChips', productId: 'ragi-chips' },
+      { label: 'Source of Protein', note: 'Multigrain Chips', photo: 'roundMultigrainChips', productId: 'multigrain-chips' },
+      { label: 'Fiber and protein', note: 'Jowar Puffs', photo: 'roundJowarPuffs', productId: 'jowar-puffs' },
     ],
   },
   {
     name: 'Mood',
     items: [
-      { label: 'Popping one by one', photo: 'roundMakhana', href: '#hatke-shots' },
+      { label: 'Popping one by one', photo: 'roundMakhana', href: '#roasted-makhana' },
       { label: 'Loud crunching', photo: 'roundChips', href: '#hatke-chips' },
-      { label: 'Snacking on the move', photo: 'roundMix1', href: '#hatke-trail-mix' },
+      { label: 'Something tangy', photo: 'roundJowarPuffs', href: '#jowar-puffs' },
     ],
   },
 ]

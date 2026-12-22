@@ -46,7 +46,7 @@ export default function PlaySection() {
         <PlayCard
           title="What’s your snack type?"
           text="Three quick questions, one snack match."
-          photo="roundMix2"
+          photo="roundJowarPuffs"
           className="bg-cream text-rust"
           action={<Button onClick={() => setOpen('quiz')}>Take the quiz</Button>}
         />

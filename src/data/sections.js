@@ -7,9 +7,9 @@
 export const sections = [
   { id: 'home', label: 'Home', theme: 'cream' },
   { id: 'shop', label: 'Shop by', nav: 'Our Snacks', theme: 'mustard' },
-  { id: 'hatke-shots', label: 'Hatke Shots', under: 'shop', theme: 'forest', banner: true },
+  { id: 'roasted-makhana', label: 'Roasted Makhana', under: 'shop', theme: 'forest', banner: true },
   { id: 'hatke-chips', label: 'Hatke Chips', under: 'shop', theme: 'cream' },
-  { id: 'hatke-trail-mix', label: 'Hatke Trail Mix', under: 'shop', theme: 'berry' },
+  { id: 'jowar-puffs', label: 'Jowar Puffs', under: 'shop', theme: 'berry' },
   { id: 'story', label: 'The Hatke Story', nav: 'About Us', theme: 'rust' },
   { id: 'gajab', label: 'Meet GAJAB', under: 'story', theme: 'mustard' },
   { id: 'conscious', label: 'Our Conscious Approach', nav: 'Goodness', theme: 'cream' },

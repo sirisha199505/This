@@ -2,6 +2,9 @@ import { sections } from '../data/sections.js'
 import { createStore } from './store.js'
 import { ScrollTrigger } from './motion.js'
 
+/** Desktop screens tall enough for every page to fit; there, one page shows at a time. */
+const ONE_PAGE = '(min-width: 64rem) and (min-height: 560px) and (pointer: fine)'
+
 export const activeSection = createStore(sections[0].id)
 
 /** Progress goes to plain callbacks, not state, so scrolling never re-renders React. */
@@ -55,6 +58,27 @@ export function watchScroll() {
       update()
     },
   })
+  /**
+   * Scrolling itself is never touched. Once it has stopped between two pages, this
+   * carries on to the nearer edge of the page the visitor was heading for. A page
+   * taller than the screen (the story) scrolls freely until its end.
+   */
+  let restingAt = window.scrollY
+  const settle = () => {
+    const y = window.scrollY
+    const down = y > restingAt
+    restingAt = y
+    if (!window.matchMedia(ONE_PAGE).matches || document.querySelector('dialog[open]')) return
+    const i = stops.findLastIndex((top) => y >= top - 2)
+    const [from, to] = [stops[i], stops[i + 1]]
+    if (to === undefined || y - from <= 2 || to - y <= 2) return
+    const tall = to - from > window.innerHeight * 1.4
+    const end = tall ? to - window.innerHeight * 0.85 : from
+    if (tall && y <= end + 2) return
+    window.scrollTo({ top: down ? to : end })
+  }
+  window.addEventListener('scrollend', settle)
+
   measure()
   update()
   let alive = true
@@ -62,6 +86,7 @@ export function watchScroll() {
 
   return () => {
     alive = false
+    window.removeEventListener('scrollend', settle)
     trigger.kill()
   }
 }

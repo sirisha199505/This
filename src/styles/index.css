@@ -169,6 +169,14 @@
   background: conic-gradient(from 135deg at top, var(--color-cream) 90deg, #0000 0) 50% / 18px 9px;
 }
 
+/* The cart badge bounces each time the count changes. */
+@keyframes cart-pop {
+  from { transform: scale(0.3); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart-count { animation: cart-pop 0.35s var(--ease-crunch); }
+}
+
 /* Product cards: hover, keyboard focus and tap all reveal the same thing. */
 .card-pack,
 .card-bit,

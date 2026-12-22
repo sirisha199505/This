@@ -1,6 +1,8 @@
 import { memo, useId, useState } from 'react'
 import { playCrunch } from '../lib/sound.js'
 import Button from './Button.jsx'
+import FrontOfPack from './FrontOfPack.jsx'
+import ProductBuy from './ProductBuy.jsx'
 import ProductPack from './ProductPack.jsx'
 import { Snack } from './Snacks.jsx'
 
@@ -13,10 +15,11 @@ const BURST = [
 ]
 
 /**
- * Hovering, focusing or tapping lifts the packet and reveals the summary.
+ * Hovering, focusing or tapping lifts the packet and reveals its front-of-pack claims and ingredients.
+ * `compact` leaves off the name and Add to Cart, for pages that show them alongside.
  * `onShowMore(product, element)` receives the packet element so the detail view can grow from it.
  */
-function ProductCard({ product, look, onShowMore, className = '' }) {
+function ProductCard({ product, onShowMore, compact = false, className = '' }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
 
@@ -39,17 +42,10 @@ function ProductCard({ product, look, onShowMore, className = '' }) {
           }}
           className="card-pack block w-full"
         >
-          <ProductPack product={product} look={look} className="block w-full" />
+          <ProductPack product={product} className="block w-full" />
         </button>
-        <div id={panelId} className="card-panel absolute -inset-x-3 -bottom-6 lg:-inset-x-8 z-10 rounded-[1.8rem_1.4rem_2rem_1.5rem] bg-cream p-4 text-center text-ink">
-          <p className="text-lg leading-snug">{product.description}</p>
-          {product.claims.length > 0 && (
-            <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
-              {product.claims.map((claim) => (
-                <li key={claim} className="rounded-full bg-forest px-3 py-0.5 text-sm font-bold text-cream">{claim}</li>
-              ))}
-            </ul>
-          )}
+        <div id={panelId} className="card-panel absolute -inset-x-3 -bottom-6 lg:-inset-x-8 z-10 rounded-[1.8rem_1.4rem_2rem_1.5rem] theme-cream page-colours p-4 text-center">
+          <FrontOfPack product={product} />
           <Button
             look="mustard"
             className="mt-3"
@@ -60,7 +56,13 @@ function ProductCard({ product, look, onShowMore, className = '' }) {
           </Button>
         </div>
       </div>
-      <h3 className="mt-8 lg:mt-5 text-center font-display text-2xl leading-tight">{product.name}</h3>
+      {!compact && (
+        <div className="mt-8 text-center lg:mt-5">
+          <h3 className="font-display text-2xl leading-tight">{product.name}</h3>
+          <p className="mb-2 font-bold">{product.flavour}</p>
+          <ProductBuy product={product} className="justify-center" />
+        </div>
+      )}
     </article>
   )
 }

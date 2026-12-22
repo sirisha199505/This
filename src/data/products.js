@@ -1,43 +1,33 @@
 /**
  * Product catalogue: the only place product facts live.
  *
- * null / [] means the brand has not supplied or approved it yet. The detail view
- * then says so; nothing is ever guessed. `claims` must hold approved claims only.
- * `particles` are decorative drawings, not an ingredient list.
+ * null means the brand has not supplied it yet; the site then says so and nothing is
+ * guessed. `claims` are the brand-approved ones, exactly as printed on each pack.
+ * `price` is in rupees and for display only: the backend must set the price charged.
+ * `photo` is a name from photos.js. `particles` are decorative, not an ingredient list.
  */
 const unverified = {
-  image: null,
+  price: null,
   ingredients: null,
   nutrition: null, // e.g. [{ label: 'Protein', per100g: '…' }]
   packSizes: null,
   allergens: null,
-  claims: [],
 }
 
 export const categories = [
   {
-    id: 'hatke-shots',
-    name: 'Hatke Shots',
-    tagline: 'Small. Round. Gone before you know it.',
-    pack: 'rust',
+    id: 'roasted-makhana',
+    name: 'Roasted Makhana',
+    tagline: 'Light. Round. Gone before you know it.',
     products: [
       {
-        id: 'ragi-peanut-shots',
-        name: 'Ragi Peanut Shots',
-        description: 'The peanut you grew up with, wearing a crunchy ragi coat.',
-        particles: ['peanut', 'shot'],
-      },
-      {
-        id: 'makhana-shots',
-        name: 'Makhana Shots',
-        description: 'Makhana, but thoda hatke. Made for tossing up and catching.',
-        particles: ['makhana', 'shot'],
-      },
-      {
-        id: 'edamame-shots',
-        name: 'Edamame Shots',
-        description: 'Edamame drops into the Indian snack dabba and fits right in.',
-        particles: ['edamame', 'shot'],
+        id: 'roasted-makhana',
+        name: 'Roasted Makhana',
+        flavour: 'Himalayan Salt',
+        description: 'Roasted makhana with Himalayan salt. Made for tossing up and catching.',
+        photo: 'packRoastedMakhana',
+        claims: ['Protein Rich', 'No Palm Oil', 'Baked Not Fried'],
+        particles: ['makhana', 'leaf'],
       },
     ],
   },
@@ -45,45 +35,40 @@ export const categories = [
     id: 'hatke-chips',
     name: 'Hatke Chips',
     tagline: 'Same loud crunch. New story.',
-    pack: 'berry',
     products: [
       {
-        id: 'protein-chips',
-        name: 'Protein Chips',
-        description: 'Everything you love about opening a packet of chips, with a twist inside.',
-        particles: ['chip', 'chip'],
+        id: 'ragi-chips',
+        name: 'Ragi Chips',
+        flavour: 'South Indian Spices',
+        description: 'Ragi, but as chips, with South Indian spices. Good luck sharing.',
+        photo: 'packRagiChips',
+        claims: ['High Fiber', 'No Palm Oil', 'Baked Not Fried'],
+        particles: ['chip', 'leaf'],
+      },
+      {
+        id: 'multigrain-chips',
+        name: 'Multigrain Chips',
+        flavour: 'Creamy Herbs',
+        description: 'Multigrain chips with creamy herbs. Three corners, zero boring bits.',
+        photo: 'packMultigrainChips',
+        claims: ['Source of Protein', 'No Palm Oil', 'Baked Not Fried'],
+        particles: ['chip', 'leaf'],
       },
     ],
   },
   {
-    id: 'hatke-trail-mix',
-    name: 'Hatke Trail Mix',
-    tagline: 'Four mixes for wherever the day goes.',
-    pack: 'mustard',
+    id: 'jowar-puffs',
+    name: 'Jowar Puffs',
+    tagline: 'Puffed up, and proud of it.',
     products: [
       {
-        id: 'anti-oxidant-mix',
-        name: 'Anti-oxidant Mix',
-        description: 'A colourful handful for the slow part of the afternoon.',
-        particles: ['seed', 'leaf'],
-      },
-      {
-        id: 'mega-omega-mix',
-        name: 'Mega-Omega Mix',
-        description: 'Big name, small handful. Keep it on the desk, guard it from colleagues.',
-        particles: ['seed', 'nut'],
-      },
-      {
-        id: 'protein-mix',
-        name: 'Protein Mix',
-        description: 'The one that goes in the gym bag, the office bag and every other bag.',
-        particles: ['nut', 'peanut'],
-      },
-      {
-        id: 'high-energy-mix',
-        name: 'High-Energy Mix',
-        description: 'For long drives, longer meetings and the trek you agreed to.',
-        particles: ['nut', 'seed'],
+        id: 'jowar-puffs',
+        name: 'Jowar Puffs',
+        flavour: 'Tangy Tomato',
+        description: 'Jowar puffs with tangy tomato. Keep it on the desk, guard it from colleagues.',
+        photo: 'packJowarPuffs',
+        claims: ['High Fiber', 'Protein Rich', 'No Palm Oil'],
+        particles: ['chip', 'leaf'],
       },
     ],
   },
@@ -94,3 +79,4 @@ export const categories = [
 
 export const getCategory = (id) => categories.find((c) => c.id === id)
 export const allProducts = categories.flatMap((c) => c.products)
+export const getProduct = (id) => allProducts.find((p) => p.id === id)

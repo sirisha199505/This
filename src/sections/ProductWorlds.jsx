@@ -1,5 +1,8 @@
 import AnimatedText from '../components/AnimatedText.jsx'
+import CapedGajab from '../components/CapedGajab.jsx'
+import Claims from '../components/Claims.jsx'
 import Photo from '../components/Photo.jsx'
+import ProductBuy from '../components/ProductBuy.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { FloatingIngredients } from '../components/Snacks.jsx'
 import StorybookSection from '../components/StorybookSection.jsx'
@@ -13,56 +16,64 @@ const SLOT = 'w-[58vw] shrink-0 snap-center sm:w-auto'
 const Heading = ({ category, id, className = '' }) => (
   <div className={className}>
     <div id={id}>
-      <AnimatedText className="shout text-[clamp(4.2rem,min(10vw,17svh),10rem)] text-accent">{category.name}</AnimatedText>
+      <AnimatedText className="shout text-[clamp(4.2rem,min(8vw,16svh),9rem)] text-accent">{category.name}</AnimatedText>
     </div>
     <p className="mt-3 max-w-md text-xl font-bold lg:text-2xl">{category.tagline}</p>
   </div>
 )
 
-const ShotsWorld = ({ category, titleId }) => (
-  <>
-    <FloatingIngredients items={[['makhana', 66, 5, 90], ['makhana', 80, 11, 60], ['makhana', 1, 50, 54], ['almond', 80, 90, 56]]} className="max-lg:hidden" />
-    <Heading category={category} id={titleId} />
-    <div className={`${SHELF} sm:grid-cols-3 lg:gap-12 lg:[--card:27svh]`}>
-      {category.products.map((p, i) => (
-        <div key={p.id} data-reveal className={`${SLOT} ${['', 'sm:mt-10 lg:mt-[3svh]', 'sm:-mt-10 lg:-mt-[5svh]'][i]}`}>
-          <ProductCard product={p} look={category.pack} onShowMore={openProduct} />
+/** One product, given the whole stage. `children` stand beside the pack. */
+const SoloWorld = ({ category, titleId, children }) => {
+  const [product] = category.products
+  return (
+    <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div>
+        <Heading category={category} id={titleId} />
+        <p className="mt-5 font-display text-3xl text-accent">{product.flavour}</p>
+        <Claims items={product.claims} className="mt-3" />
+        <ProductBuy product={product} look="mustard" className="mt-6" />
+      </div>
+      <div className="flex flex-col-reverse items-center gap-10 lg:flex-row lg:items-end lg:gap-14">
+        {children}
+        <div data-reveal className="w-[min(56vw,15rem)] lg:w-[36svh]">
+          <ProductCard product={product} onShowMore={openProduct} compact className="[--card:100%]" />
         </div>
-      ))}
+      </div>
     </div>
+  )
+}
+
+const MakhanaWorld = (props) => (
+  <>
+    <FloatingIngredients items={[['makhana', 52, 12, 90], ['makhana', 47, 66, 60], ['makhana', 82, 78, 74], ['makhana', 80, 8, 54]]} className="max-lg:hidden" />
+    <SoloWorld {...props} />
   </>
 )
 
 const ChipsWorld = ({ category, titleId }) => (
-  <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-    <Heading category={category} id={titleId} />
-    <div className="relative grid place-items-center py-14">
-      <Photo name="chipSnap" alt="A crispy chip snapped in two, crumbs flying" width={1200} height={675} className="absolute h-[88%] w-full rounded-[3rem_2.2rem_3.4rem_2.4rem] object-cover" />
-      <div data-reveal className="relative w-[min(52vw,14rem)]">
-        <ProductCard product={category.products[0]} look={category.pack} onShowMore={openProduct} className="[&_h3]:rounded-full [&_h3]:bg-cream [&_h3]:px-5 [&_h3]:py-1" />
-      </div>
-    </div>
-  </div>
-)
-
-const TrailWorld = ({ category, titleId }) => (
-  <div className="lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-10">
-    <div className="flex flex-col justify-between gap-4">
+  <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
+    <div>
       <Heading category={category} id={titleId} />
-      <Photo name="gajabBowl" alt="GAJAB standing hands on hips on a bowl heaped with trail mix" width={1101} height={857} className="mx-auto w-full max-w-2xl lg:h-[46svh] lg:w-auto" />
+      <Photo name="chipSnap" alt="A crispy chip snapped in two, crumbs flying" width={1200} height={675} className="mt-8 aspect-video w-full rounded-[3rem_2.2rem_3.4rem_2.4rem] object-cover lg:mt-6 lg:max-h-[38svh]" />
     </div>
-    <div className={`theme-cream page-colours relative -mx-5 rounded-[3rem] sm:mx-0 sm:px-8 ${SHELF} sm:grid-cols-2 lg:gap-y-5 lg:py-6 lg:[--card:19svh]`}>
+    <div className={`${SHELF} -mx-5 sm:mx-0 sm:grid-cols-2 lg:pt-6 lg:[--card:25svh]`}>
       {category.products.map((p) => (
         <div key={p.id} data-reveal className={SLOT}>
-          <ProductCard product={p} look={category.pack} onShowMore={openProduct} />
+          <ProductCard product={p} onShowMore={openProduct} />
         </div>
       ))}
     </div>
   </div>
 )
 
+const PuffsWorld = (props) => (
+  <SoloWorld {...props}>
+    <CapedGajab className="w-[min(80vw,24rem)] lg:w-[min(24vw,44svh)]" />
+  </SoloWorld>
+)
+
 /** Each category gets its own stage; data, cards and detail view stay shared. */
-const WORLDS = { 'hatke-shots': ShotsWorld, 'hatke-chips': ChipsWorld, 'hatke-trail-mix': TrailWorld }
+const WORLDS = { 'roasted-makhana': MakhanaWorld, 'hatke-chips': ChipsWorld, 'jowar-puffs': PuffsWorld }
 
 export default function ProductWorlds() {
   return categories.map((category) => {
