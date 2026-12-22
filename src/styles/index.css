@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/baloo-2';
+@import '@fontsource/londrina-solid/900.css';
+@import '@fontsource/caprasimo/400.css';
+@import './mascot.css';
+
+/*
+ * Brand fonts: "THE Wildeast" and "Mistur Sleuth" are licensed and were not in the
+ * collateral. They are already first in each stack below, so once the files arrive
+ * add an @font-face for each here and the whole site switches over.
+ */
+@theme {
+  --color-mustard: #f8c13b;
+  --color-rust: #c14126;
+  --color-berry: #62023b;
+  --color-forest: #2b352a;
+  --color-cream: #fdf0d0;
+  --color-ink: #14100e;
+
+  --font-shout: 'THE Wildeast', 'Londrina Solid', 'Impact', sans-serif;
+  --font-display: 'Mistur Sleuth', 'Caprasimo', 'Georgia', serif;
+  --font-body: 'Baloo 2 Variable', 'Baloo 2', 'Trebuchet MS', sans-serif;
+
+  --ease-crunch: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-mustard);
+  }
+  /* On desktop everything scales with the window height, so each page fits one screen. */
+  @media (min-width: 64rem) {
+    html {
+      font-size: clamp(81.25%, calc(35% + 1.3svh), 125%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable; /* no sideways jump when the scrollbar goes */
+    background: var(--color-forest); /* the empty scrollbar strip stays as dark as the dimmed page */
+  }
+  /* Scrollbars take the colours of whatever they scroll: a rounded thumb, no arrows, no grey. */
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--page, var(--color-cream));
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    border: 3px solid var(--page, var(--color-cream)); /* breathing room around the thumb */
+    border-radius: 99px;
+    background: var(--text, var(--color-berry));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent, var(--color-rust));
+  }
+  /* Keeps the thumb clear of a pop-up's rounded corners. */
+  dialog ::-webkit-scrollbar-track {
+    margin-block: 2rem;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--text, var(--color-berry)) var(--page, var(--color-cream));
+    }
+  }
+  /* Jumping to a section lands just past its wavy divider. */
+  [id].storybook:not(#home) {
+    scroll-margin-top: calc(4.8rem - max(10.4vw, 79px));
+  }
+  body {
+    font-family: var(--font-body);
+    font-weight: 550;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+/* Each brand colour as a page: sets background, text and accent together. */
+.theme-mustard { --page: var(--color-mustard); --text: var(--color-berry); --accent: var(--color-rust); }
+.theme-berry { --page: var(--color-berry); --text: var(--color-cream); --accent: var(--color-mustard); }
+.theme-cream { --page: var(--color-cream); --text: var(--color-forest); --accent: var(--color-rust); }
+.theme-forest { --page: var(--color-forest); --text: var(--color-cream); --accent: var(--color-mustard); }
+.theme-rust { --page: var(--color-rust); --text: var(--color-cream); --accent: var(--color-mustard); }
+
+@utility page-colours {
+  background-color: var(--page);
+  color: var(--text);
+}
+@utility inked {
+  border: 3px solid var(--color-ink);
+}
+@utility text-accent {
+  color: var(--accent);
+}
+/* The chunky two-tone lettering from the "HATKE SHOTS" sample in the collateral. */
+@utility shout {
+  font-family: var(--font-shout);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Everything below only decorates; it stops while its section is off screen. */
+@keyframes drift {
+  50% {
+    transform: translateY(-14px) rotate(9deg);
+  }
+}
+.drift {
+  animation: drift 6s ease-in-out infinite;
+}
+[data-active='false'] :is(.drift, .gajab *) {
+  animation-play-state: paused !important;
+}
+
+/* Header underline: a wavy crisp that slides in under the link. */
+.crisp-link {
+  position: relative;
+}
+.crisp-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 7px;
+  background: var(--color-rust);
+  mask: radial-gradient(7px at 50% -2px, #0000 96%, #000) 0 0 / 14px 7px repeat-x;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-crunch);
+}
+.crisp-link:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+
+/* Crimped packet-seal edge under the header. */
+.crimp {
+  height: 9px;
+  background: conic-gradient(from 135deg at top, var(--color-cream) 90deg, #0000 0) 50% / 18px 9px;
+}
+
+/* Product cards: hover, keyboard focus and tap all reveal the same thing. */
+.card-pack,
+.card-bit,
+.card-panel,
+.card-shadow {
+  transition: transform 0.5s var(--ease-crunch), opacity 0.25s;
+}
+.card-panel {
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  pointer-events: none;
+}
+.card-bit {
+  opacity: 0;
+  transform: scale(0.2);
+}
+.card[data-open='true'],
+.card:has(:focus-visible) {
+  .card-panel { opacity: 1; transform: none; pointer-events: auto; }
+  .card-pack { transform: translateY(-22px) rotate(-3deg); }
+  .card-bit { opacity: 1; transform: translate(var(--bx), var(--by)) rotate(var(--br)); }
+  .card-shadow { transform: scaleX(0.72); opacity: 0.5; }
+}
+@media (hover: hover) {
+  .card:hover {
+    .card-panel { opacity: 1; transform: none; pointer-events: auto; }
+    .card-pack { transform: translateY(-22px) rotate(-3deg); }
+    .card-bit { opacity: 1; transform: translate(var(--bx), var(--by)) rotate(var(--br)); }
+    .card-shadow { transform: scaleX(0.72); opacity: 0.5; }
+  }
+}
+
+/* Intro. If scripts ever fail it hides itself, so it can never trap the page. */
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.intro {
+  animation: intro-failsafe 0s 6s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(20 16 14 / 0.72);
+}

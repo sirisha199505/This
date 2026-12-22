@@ -1,0 +1,87 @@
+/* GAJAB's movement. Origins are in his own drawing coordinates. */
+.gajab {
+  overflow: visible;
+}
+.gajab g,
+.gajab ellipse,
+.gj-tail {
+  transform-box: view-box;
+}
+.gj-all { transform-origin: 200px 385px; animation: gj-breathe 3.6s ease-in-out infinite; }
+.gj-head { transform-origin: 200px 175px; }
+.gj-cape { transform-origin: 200px 165px; animation: gj-cape 4.2s ease-in-out infinite; }
+.gj-ear-left { transform-origin: 145px 100px; }
+.gj-ear-right { transform-origin: 256px 100px; }
+.gj-trunk { transform-origin: 205px 145px; }
+.gj-tail { transform-origin: 130px 305px; animation: gj-tail 2.8s ease-in-out infinite; }
+.gj-arm { transform-origin: 134px 212px; }
+.gj-leg-left { transform-origin: 160px 300px; }
+.gj-leg-right { transform-origin: 245px 300px; }
+.gj-lid {
+  transform-box: fill-box !important;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+  animation: gj-blink 4.8s infinite;
+}
+
+@keyframes gj-breathe { 50% { transform: scaleY(1.012) scaleX(0.995); } }
+@keyframes gj-cape { 50% { transform: skewX(2.5deg) scaleX(1.025); } }
+@keyframes gj-tail { 50% { transform: rotate(-7deg); } }
+@keyframes gj-blink {
+  0%, 94%, 100% { transform: scaleY(0); opacity: 0; }
+  95% { opacity: 1; }
+  96.5%, 97.5% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes gj-wave { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(16deg); } }
+@keyframes gj-cheer { 50% { transform: rotate(18deg); } }
+@keyframes gj-hop { 0%, 100% { transform: none; } 12% { transform: scale(1.06, 0.92); } 50% { transform: translateY(-46px) scale(0.98, 1.03); } 88% { transform: scale(1.05, 0.94); } }
+@keyframes gj-step { 0%, 100% { transform: rotate(9deg); } 50% { transform: rotate(-9deg) translateY(-7px); } }
+@keyframes gj-flap { 50% { transform: scaleX(0.72) rotate(5deg); } }
+@keyframes gj-tickle { 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
+@keyframes gj-nod { 50% { transform: rotate(-5deg) translateY(4px); } }
+
+[data-pose='wave'] .gj-arm { animation: gj-wave 0.9s ease-in-out infinite; }
+[data-pose='point'] .gj-arm { transform: rotate(-38deg); }
+[data-pose='celebrate'] .gj-arm { animation: gj-cheer 0.45s ease-in-out infinite; }
+[data-pose='celebrate'] .gj-all { animation: gj-hop 0.9s ease-in-out infinite; }
+[data-pose='jump'] .gj-all { animation: gj-hop 0.8s ease-in-out infinite; }
+[data-pose='jump'] .gj-cape { animation: gj-cape 0.4s ease-in-out infinite; }
+[data-pose='walk'] .gj-leg { animation: gj-step 0.8s ease-in-out infinite; }
+[data-pose='walk'] .gj-leg-right { animation-delay: -0.4s; }
+
+/* Climbing is driven by the page: --climb swings between -1 and 1 as it scrolls. */
+[data-pose='climb'] .gj-all { animation: none; transform: rotate(calc(var(--climb, 0) * 5deg)); }
+[data-pose='climb'] .gj-cape { animation: none; transform: skewX(calc(var(--climb, 0) * 7deg)); }
+[data-pose='climb'] .gj-arm-left { transform: translateY(calc(var(--climb, 0) * 26px)); }
+[data-pose='climb'] .gj-arm-right { transform: translateY(calc(var(--climb, 0) * -26px)); }
+[data-pose='climb'] .gj-leg-left { transform: translateY(calc(var(--climb, 0) * -20px)); }
+[data-pose='climb'] .gj-leg-right { transform: translateY(calc(var(--climb, 0) * 20px)); }
+
+/* One-off reactions to being tapped. */
+.is-blink .gj-lid, .is-glasses .gj-lid { animation: gj-blink 0.5s 2; }
+.is-ear .gj-ear { animation: gj-flap 0.22s 4; }
+.is-trunk .gj-trunk { animation: gj-tickle 0.3s 3; }
+.is-trunk .gj-head { animation: gj-nod 0.45s 2; }
+
+/* The climbing GAJAB. --climb pulls his limbs as the page scrolls; the keyframes keep him alive at rest. */
+.climber {
+  rotate: calc(var(--climb, 0) * 4deg);
+  transform-origin: 95% 50%;
+  animation: climber-bob 2.6s ease-in-out infinite;
+}
+.limb {
+  transform-box: view-box;
+}
+.limb-cape { rotate: calc(var(--climb, 0) * 5deg); animation: cape-flutter 1.5s ease-in-out infinite; }
+/* Opposite arm and leg reach together, then swap, the way anyone climbs. */
+.limb-arm-far { rotate: calc(var(--climb, 0) * -13deg); }
+.limb-arm-near { rotate: calc(var(--climb, 0) * 13deg); }
+.limb-leg-front { rotate: calc(var(--climb, 0) * 17deg); }
+.limb-leg-back { translate: 0 calc(var(--climb, 0) * -24px); }
+@keyframes climber-bob { 50% { transform: translateY(-7px) rotate(-1.5deg); } }
+@keyframes cape-flutter { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg) scaleY(1.05); } }
+
+/* The little face on the phone menu button is an icon: it stays still. */
+.gajab-icon * { animation: none !important; }
+.gajab-icon .gj-lid { display: none; }
