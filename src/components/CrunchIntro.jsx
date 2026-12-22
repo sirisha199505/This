@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion, useMotion } from '../lib/motion.js'
-import { playBreak, soundIsBlocked, unlockSound } from '../lib/sound.js'
+import { playBreak } from '../lib/sound.js'
 import Photo from './Photo.jsx'
 
 const HALVES = [
@@ -19,10 +19,6 @@ const JOINED = { chipLeft: 8, chipRight: 6.7 }
 /** Overfills the screen when wide, so the photo's edges stay hidden while the halves are joined; on upright phones the chip turns diagonal to fill the height. */
 const STAGE = 'absolute left-1/2 top-1/2 w-[max(112vw,199vh)] max-w-none -translate-x-1/2 -translate-y-1/2 portrait:w-[max(122svh,190vw)] portrait:-rotate-[58deg]'
 
-/** Phones stay silent until tapped, so there the chip waits this long for a tap, then breaks by itself. */
-const TAP_WAIT = 3500
-const wantsTap = () => window.matchMedia('(pointer: coarse)').matches && soundIsBlocked()
-
 /** Resolves when the photos can be painted, or after a moment so a slow network never holds the page. */
 const photosReady = (images) => {
   const load = images.map((image) => image.decode())
@@ -32,8 +28,6 @@ const photosReady = (images) => {
 /** The Big Crunch: the chip snaps in two and flies apart while the site fades in behind it. */
 export default function CrunchIntro({ onDone }) {
   const ref = useRef(null)
-  const crack = useRef(null)
-  const [waiting, setWaiting] = useState(false)
 
   useEffect(() => {
     if (prefersReducedMotion()) onDone()
@@ -48,17 +42,6 @@ export default function CrunchIntro({ onDone }) {
     const tl = gsap.timeline({ paused: true, onComplete: onDone })
     tl.set('.intro-chip', { xPercent: (i) => -side(i) * JOINED[HALVES[i].chip] })
       .from('.intro-stage', { scale: 1.35, opacity: 0, duration: 0.4, ease: 'power3.out' })
-      .add(() => {
-        if (!wantsTap()) return
-        tl.pause()
-        setWaiting(true)
-        const timer = setTimeout(() => crack.current(), TAP_WAIT)
-        crack.current = () => {
-          clearTimeout(timer)
-          setWaiting(false)
-          tl.play()
-        }
-      }, 0.5)
       // Bend, bend... snap.
       .to('.intro-chip', { rotate: (i) => side(i) * 2.5, y: -14, duration: 0.09, repeat: 4, yoyo: true, transformOrigin: (i) => (i ? '4% 65%' : '101% 44%') }, 0.6)
       .add(() => playBreak(), 1.05)
@@ -79,10 +62,7 @@ export default function CrunchIntro({ onDone }) {
 
     let alive = true
     photosReady(gsap.utils.toArray('.intro-chip')).then(() => alive && tl.play())
-    return () => {
-      alive = false
-      crack.current = () => {}
-    }
+    return () => (alive = false)
   })
 
   return (
@@ -118,11 +98,6 @@ export default function CrunchIntro({ onDone }) {
           />
         ))}
       </div>
-      {waiting && (
-        <button type="button" onClick={() => unlockSound().then(() => crack.current())} className="absolute inset-0 grid place-items-end justify-center pb-[10svh]">
-          <span className="tap-prompt rounded-full bg-mustard px-9 py-4 font-shout text-4xl uppercase leading-none text-berry shadow-[0_5px_0_var(--color-ink)]">Tap to crack!</span>
-        </button>
-      )}
     </div>
   )
 }

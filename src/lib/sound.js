@@ -4,6 +4,8 @@ import { createStore } from './store.js'
 export const soundOn = createStore(true)
 
 let audio
+/** True when the chip broke while the browser was still blocking sound. */
+let owedBreak = false
 
 /** Asks the browser for sound. Resolves once it has answered; only a real tap, click or key gets a yes at first. */
 export function unlockSound() {
@@ -12,17 +14,20 @@ export function unlockSound() {
   return Promise.race([audio.resume(), new Promise((done) => setTimeout(done, 250))]).catch(() => {})
 }
 
-/** True when the visitor wants sound but the browser is still waiting for a tap. */
-export const soundIsBlocked = () => soundOn.get() && audio?.state !== 'running'
-
 /**
  * Tries straight away (desktop browsers often allow it on a refresh), then on every
- * interaction until it works. Touch screens only count the end of a touch.
+ * interaction until it works. Touch screens only count the end of a touch. If the chip
+ * already broke in silence, its crack is heard on that first tap instead.
  */
 const GESTURES = ['pointerup', 'touchend', 'click', 'keydown']
 export function prepareSound() {
   const stop = () => GESTURES.forEach((name) => window.removeEventListener(name, unlock))
-  const unlock = () => unlockSound().then(() => audio.state === 'running' && stop())
+  const unlock = () =>
+    unlockSound().then(() => {
+      if (audio.state !== 'running') return
+      stop()
+      if (owedBreak) playBreak()
+    })
   GESTURES.forEach((name) => window.addEventListener(name, unlock))
   unlock()
   return stop
@@ -91,6 +96,7 @@ const CHIP_BREAK = [
 ]
 
 export function playBreak() {
+  owedBreak = soundOn.get() && !audible()
   if (!audible()) return
   // A small tick in the hand on phones that can; browsers allow it only after a tap.
   if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([18, 30, 12])

@@ -41,7 +41,7 @@ function GajabStage() {
   const current = gajabTricks[trick]
   return (
     <div className="relative flex flex-col items-center rounded-[2.2rem_1.8rem_2.6rem_2rem] bg-rust px-4 pb-6 lg:pb-4 pt-20 text-cream lg:pt-14 lg:row-span-2">
-      <SpeechBubble text={current?.line} live className="absolute left-1/2 top-4 z-10" />
+      <SpeechBubble text={current?.line} live className="absolute left-1/2 top-4 z-10 w-max max-lg:-translate-x-1/2" />
       <button type="button" onClick={tap} aria-label="Play with GAJAB" className="w-[min(82%,25rem)] lg:w-[36svh]">
         <GajabMascot svgRef={svg} pose={current?.pose} className={trick ? `is-${trick}` : ''} />
       </button>

@@ -227,13 +227,6 @@
   }
 }
 
-@keyframes tap-prompt {
-  50% { transform: scale(1.08) rotate(-2deg); }
-}
-.tap-prompt {
-  animation: tap-prompt 0.9s ease-in-out infinite;
-}
-
 /* Intro. If scripts ever fail it hides itself, so it can never trap the page. */
 @keyframes intro-failsafe {
   to {
@@ -241,7 +234,7 @@
   }
 }
 .intro {
-  animation: intro-failsafe 0s 10s forwards;
+  animation: intro-failsafe 0s 6s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
