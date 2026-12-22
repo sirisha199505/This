@@ -9,10 +9,6 @@ import StorybookSection from '../components/StorybookSection.jsx'
 import { categories } from '../data/products.js'
 import { openProduct } from '../lib/selection.js'
 
-/** A swipeable shelf on phones, a proper layout from tablets up. */
-const SHELF = 'no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[16vw] pb-10 pt-14 sm:grid sm:overflow-visible sm:px-0 lg:pb-0 lg:pt-10'
-const SLOT = 'w-[58vw] shrink-0 snap-center sm:w-auto'
-
 const Heading = ({ category, id, className = '' }) => (
   <div className={className}>
     <div id={id}>
@@ -34,7 +30,7 @@ const SoloWorld = ({ category, titleId, children }) => {
         <ProductBuy product={product} look="mustard" className="mt-6" />
       </div>
       {children}
-      <div data-reveal className="relative w-[min(56vw,15rem)] justify-self-center max-lg:order-1 lg:w-[36svh]">
+      <div data-reveal className="relative w-[min(46vw,15rem)] justify-self-center max-lg:order-1 lg:w-[36svh]">
         <ProductCard product={product} onShowMore={openProduct} compact className="[--card:100%]" />
       </div>
     </div>
@@ -55,9 +51,9 @@ const ChipsWorld = ({ category, titleId }) => (
       <Heading category={category} id={titleId} />
       <Photo name="chipSnap" alt="A crispy chip snapped in two, crumbs flying" width={1200} height={675} className="mt-8 aspect-video w-full rounded-[3rem_2.2rem_3.4rem_2.4rem] object-cover lg:mt-6 lg:max-h-[38svh]" />
     </div>
-    <div className={`${SHELF} -mx-5 max-sm:slim:-mr-17 sm:mx-0 sm:grid-cols-2 lg:pt-6 lg:[--card:25svh]`}>
+    <div className="grid grid-cols-2 gap-x-5 pb-4 pt-2 sm:gap-6 sm:pt-10 lg:pb-0 lg:pt-6 lg:[--card:25svh]">
       {category.products.map((p) => (
-        <div key={p.id} data-reveal className={SLOT}>
+        <div key={p.id} data-reveal>
           <ProductCard product={p} onShowMore={openProduct} />
         </div>
       ))}

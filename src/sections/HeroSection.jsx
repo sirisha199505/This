@@ -50,7 +50,7 @@ export default function HeroSection() {
 
         <div className="relative z-10 lg:max-w-[46%]">
           <div className="relative w-fit origin-left -rotate-6">
-            <h1 id="hero-title" className="shout whitespace-nowrap max-[24.5rem]:text-[calc((100vw-5.5rem)/5.25)]! text-[clamp(3.6rem,min(7.6vw,13.5svh),9rem)]">
+            <h1 id="hero-title" className="shout whitespace-nowrap max-[24.5rem]:text-[min(3.6rem,calc((100vw-5.5rem)/5.25))]! text-[clamp(3.6rem,min(7.6vw,13.5svh),9rem)]">
               Healthy <br />
               Snacking, <br />
               <span className="text-rust">Thoda Hatke!</span>
@@ -64,17 +64,18 @@ export default function HeroSection() {
             Discover your favourite Indian snacks with a deliciously unexpected twist.
           </p>
           <Badges />
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button href="#shop">
+          <div className="mt-7 flex flex-wrap gap-2 sm:gap-3">
+            <Button href="#shop" className="max-sm:gap-2 max-sm:px-4 max-sm:text-base">
               Explore Our Snacks <Icon name="arrow" />
             </Button>
-            <Button href="#gajab" look="mustard">Meet GAJAB</Button>
+            <Button href="#gajab" look="mustard" className="max-sm:px-4 max-sm:text-base">Meet GAJAB</Button>
           </div>
         </div>
 
         <FloatingIngredients items={FLOATERS} className="max-lg:hidden" />
         <div className="relative mx-auto mt-auto w-[min(100%,34rem)] pt-10 lg:absolute lg:bottom-0 lg:right-[15%] lg:w-[min(43%,74svh)] lg:pt-0">
-          <ClimbingGajab title="GAJAB, an elephant in glasses and a superhero cape, climbing" className="relative z-10 -mb-[14%] ml-auto block w-[42%] lg:hidden" />
+          {/* Only where the chip ladder, which has its own GAJAB, does not fit: phones held sideways. */}
+          <ClimbingGajab title="GAJAB, an elephant in glasses and a superhero cape, climbing" className="relative z-10 -mb-[14%] ml-auto block w-[42%] lg:hidden slim:hidden" />
           <div data-depth="16">
             <Photo name="bowl" eager alt="A berry-coloured bowl piled high with seasoned makhana" width={720} height={446} className="w-full" />
           </div>

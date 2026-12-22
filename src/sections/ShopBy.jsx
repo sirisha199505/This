@@ -22,7 +22,7 @@ const Round = ({ label, note, photo, href, productId }) => {
           </span>
         )}
       </span>
-      <span className="mt-4 block text-lg font-extrabold uppercase leading-tight tracking-wide">{label}</span>
+      <span className="mt-3 block text-[0.95rem] sm:mt-4 sm:text-lg font-extrabold uppercase leading-tight tracking-wide">{label}</span>
       {note && <span className="block font-semibold">{note}</span>}
     </Tag>
   )
@@ -60,10 +60,10 @@ export default function ShopBy() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="mt-10 flex min-h-72 flex-wrap lg:mt-8 justify-center gap-x-5 lg:justify-start gap-y-8 sm:gap-x-8 lg:flex-nowrap lg:gap-x-12"
+            className="mt-10 flex flex-wrap sm:min-h-72 lg:mt-8 justify-center gap-x-[4%] lg:justify-start gap-y-8 sm:gap-x-8 lg:flex-nowrap lg:gap-x-12"
           >
             {tab.items.map((item) => (
-              <li key={item.label} data-reveal className="w-[calc(50%-0.75rem)] sm:w-[28%] lg:w-[36svh] lg:shrink">
+              <li key={item.label} data-reveal className={`${tab.items.length === 3 ? 'w-[29%]' : 'w-[calc(50%-0.75rem)]'} sm:w-[28%] lg:w-[36svh] lg:shrink`}>
                 <Round {...item} />
               </li>
             ))}

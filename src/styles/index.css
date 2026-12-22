@@ -42,6 +42,12 @@
       scroll-behavior: smooth;
     }
   }
+  /* Phones: every size here is in rem, so this one line makes the whole page more compact. */
+  @media (width < 40rem) {
+    html {
+      font-size: 86%;
+    }
+  }
   html:has(dialog[open]) {
     overflow: hidden;
     scrollbar-gutter: stable; /* no sideways jump when the scrollbar goes */
@@ -189,10 +195,16 @@
   .pack-sway { animation: pack-sway 3.4s ease-in-out infinite; }
 }
 
+/* Phones scale everything down, except what a finger has to hit. */
+@media (width < 40rem) {
+  .min-h-11, .size-11 { min-height: 44px; }
+  .size-11 { min-width: 44px; }
+}
+
 /* Footer links: comfortable to tap, even while the page is still tilting in. */
 .storybook .crisp-link {
   display: inline-block;
-  padding-block: 0.2rem;
+  padding-block: 0.35rem;
 }
 
 /* Product cards: hover, keyboard focus and tap all reveal the same thing. */

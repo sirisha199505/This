@@ -26,7 +26,7 @@ const LinkOrPending = ({ label, text = label, url }) => {
 const Column = ({ title, items, wide }) => (
   <div>
     <h3 className="mb-3 font-display lg:mb-1.5 text-2xl text-accent">{title}</h3>
-    <ul className={`space-y-2.5 text-lg font-bold lg:space-y-1.5 lg:text-base ${wide ? 'gap-x-6 lg:columns-2' : ''}`}>
+    <ul className={`space-y-1.5 text-lg font-bold lg:space-y-1.5 lg:text-base ${wide ? 'columns-2 gap-x-6 sm:columns-1 lg:columns-2' : ''}`}>
       {items.map((item) => <li key={item.label} className="break-inside-avoid"><LinkOrPending {...item} /></li>)}
     </ul>
   </div>

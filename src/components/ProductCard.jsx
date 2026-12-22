@@ -44,7 +44,7 @@ function ProductCard({ product, onShowMore, compact = false, className = '' }) {
         >
           <ProductPack product={product} className="pack-sway block w-full" />
         </button>
-        <div id={panelId} className="card-panel absolute -inset-x-3 -bottom-6 lg:-inset-x-8 z-10 rounded-[1.8rem_1.4rem_2rem_1.5rem] theme-cream page-colours p-4 text-center">
+        <div id={panelId} className="card-panel absolute -inset-x-3 -bottom-6 lg:-inset-x-8 z-10 rounded-[1.8rem_1.4rem_2rem_1.5rem] theme-cream page-colours p-4 text-center shadow-[0_8px_24px_#0004]">
           <FrontOfPack product={product} />
           <Button
             look="mustard"
@@ -58,7 +58,7 @@ function ProductCard({ product, onShowMore, compact = false, className = '' }) {
       </div>
       {!compact && (
         <div className="mt-8 text-center lg:mt-5">
-          <h3 className="font-display text-2xl leading-tight">{product.name}</h3>
+          <h3 className="font-display text-lg leading-tight sm:text-2xl">{product.name}</h3>
           <p className="mb-2 font-bold">{product.flavour}</p>
           <ProductBuy product={product} className="justify-center" />
         </div>
