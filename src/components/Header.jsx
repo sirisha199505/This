@@ -10,12 +10,12 @@ export default function Header() {
   const lit = getSection(active).under ?? active
   return (
     <header className="fixed inset-x-0 top-0 z-50 text-berry">
-      <div className="flex h-17 items-center justify-between gap-6 bg-cream px-4 lg:px-14">
+      <div className="flex h-17 items-center justify-between gap-3 bg-cream sm:gap-6 px-4 lg:px-14">
         <a href="#home" data-intro-pop className="shrink-0">
           <img src="/logo.svg" alt={brand.fullName} width="99" height="60" className="h-15 w-auto" />
         </a>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-8 lg:gap-14">
+          <ul className="flex gap-5 whitespace-nowrap max-lg:text-sm lg:gap-14">
             {navSections.map(({ id, nav }) => (
               <li key={id}>
                 <a href={`#${id}`} aria-current={lit === id ? 'true' : undefined} className="crisp-link font-extrabold uppercase tracking-wide">
@@ -25,8 +25,8 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-3">
-          <Button href="#shop" className="min-h-11 px-5 text-base uppercase lg:px-7">Shop Now</Button>
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <Button href="#shop" className="min-h-11 whitespace-nowrap px-5 text-base max-[22rem]:px-4! uppercase lg:px-7">Shop Now</Button>
           <CartButton />
         </div>
       </div>

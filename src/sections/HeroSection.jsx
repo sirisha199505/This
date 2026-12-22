@@ -50,7 +50,7 @@ export default function HeroSection() {
 
         <div className="relative z-10 lg:max-w-[46%]">
           <div className="relative w-fit origin-left -rotate-6">
-            <h1 id="hero-title" className="shout whitespace-nowrap text-[clamp(3.6rem,min(7.6vw,13.5svh),9rem)]">
+            <h1 id="hero-title" className="shout whitespace-nowrap max-[22rem]:text-[3.4rem]! text-[clamp(3.6rem,min(7.6vw,13.5svh),9rem)]">
               Healthy <br />
               Snacking, <br />
               <span className="text-rust">Thoda Hatke!</span>
