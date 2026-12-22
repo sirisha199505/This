@@ -32,6 +32,18 @@ export default function ChipLadder() {
     <nav aria-label="Page sections" className="fixed bottom-24 right-6 top-38 z-40 hidden w-16 lg:block slim:bottom-27 slim:right-0.5 slim:top-31 slim:block slim:w-14">
       <div ref={track} className="relative h-full">
         <div className="absolute -inset-y-5 left-1/2 w-1.5 -translate-x-1/2 rounded-full bg-[#eeb04a] slim:w-1" />
+        {/* On a tall phone the sections sit far apart, so a chip halfway keeps every step within his reach. */}
+        {sections.slice(1).map(({ id }, i) => (
+          <img
+            key={id}
+            src={photos.chip}
+            alt=""
+            width="132"
+            height="77"
+            className="absolute left-1/2 hidden w-9 -translate-x-1/2 -translate-y-1/2 slim:[@media(height>=640px)]:block"
+            style={{ top: `${((i + 0.5) / LAST) * 100}%` }}
+          />
+        ))}
         <ol>
           {sections.map(({ id, label }, i) => (
             <li key={id} className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: `${(i / LAST) * 100}%` }}>
