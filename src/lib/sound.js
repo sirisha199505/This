@@ -14,6 +14,9 @@ export function unlockSound() {
   return Promise.race([audio.resume(), new Promise((done) => setTimeout(done, 250))]).catch(() => {})
 }
 
+/** True when the visitor wants sound but the browser is still waiting for a tap. */
+export const soundIsBlocked = () => soundOn.get() && audio?.state !== 'running'
+
 /**
  * Tries straight away (desktop browsers often allow it on a refresh), then on every
  * interaction until it works. Touch screens only count the end of a touch. If the chip
