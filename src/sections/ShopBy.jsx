@@ -47,7 +47,7 @@ export default function ShopBy() {
               type="button"
               aria-pressed={t === tab}
               onClick={() => setTab(t)}
-              className="min-h-11 rounded-full px-5 text-xl font-extrabold transition-colors hover:bg-berry/10 aria-pressed:bg-berry aria-pressed:text-cream"
+              className="min-h-11 rounded-full px-3.5 text-lg sm:px-5 sm:text-xl font-extrabold transition-colors hover:bg-berry/10 aria-pressed:bg-berry aria-pressed:text-cream"
             >
               {t.name}
             </button>
@@ -63,7 +63,7 @@ export default function ShopBy() {
             className="mt-10 flex min-h-72 flex-wrap lg:mt-8 justify-center gap-x-5 lg:justify-start gap-y-8 sm:gap-x-8 lg:flex-nowrap lg:gap-x-12"
           >
             {tab.items.map((item) => (
-              <li key={item.label} className="w-[calc(50%-0.75rem)] sm:w-[28%] lg:w-[36svh] lg:shrink">
+              <li key={item.label} data-reveal className="w-[calc(50%-0.75rem)] sm:w-[28%] lg:w-[36svh] lg:shrink">
                 <Round {...item} />
               </li>
             ))}

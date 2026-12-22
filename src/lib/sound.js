@@ -5,36 +5,65 @@ export const soundOn = createStore(true)
 
 let audio
 
-/**
- * Browsers keep a page silent until the visitor has clicked, tapped or pressed a
- * key on the site. This asks for sound straight away (allowed on most refreshes)
- * and again on the first interaction, whichever the browser accepts.
- */
-export function prepareSound() {
+/** Asks the browser for sound. Resolves once it has answered; only a real tap, click or key gets a yes at first. */
+export function unlockSound() {
   audio ??= new AudioContext()
-  const unlock = () => audio.resume()
+  // Some browsers leave the request hanging instead of refusing it.
+  return Promise.race([audio.resume(), new Promise((done) => setTimeout(done, 250))]).catch(() => {})
+}
+
+/** True when the visitor wants sound but the browser is still waiting for a tap. */
+export const soundIsBlocked = () => soundOn.get() && audio?.state !== 'running'
+
+/**
+ * Tries straight away (desktop browsers often allow it on a refresh), then on every
+ * interaction until it works. Touch screens only count the end of a touch.
+ */
+const GESTURES = ['pointerup', 'touchend', 'click', 'keydown']
+export function prepareSound() {
+  const stop = () => GESTURES.forEach((name) => window.removeEventListener(name, unlock))
+  const unlock = () => unlockSound().then(() => audio.state === 'running' && stop())
+  GESTURES.forEach((name) => window.addEventListener(name, unlock))
   unlock()
-  const events = ['pointerdown', 'keydown']
-  events.forEach((name) => window.addEventListener(name, unlock, { once: true }))
-  return () => events.forEach((name) => window.removeEventListener(name, unlock))
+  return stop
 }
 
 export function toggleSound() {
   soundOn.set(!soundOn.get())
-  playCrunch()
+  unlockSound().then(() => playCrunch())
 }
 
-/** One burst of filtered noise: the building block of every sound here. */
-function snap(at, { length, type = 'bandpass', frequency, volume }) {
+/** One burst of filtered noise: every crunch, whoosh and thud. `to` slides its tone. */
+function snap(at, { length, type = 'bandpass', frequency, to = frequency, volume }, output = audio.destination) {
   const buffer = audio.createBuffer(1, audio.sampleRate * length, audio.sampleRate)
   const samples = buffer.getChannelData(0)
   for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length) ** 3
   const source = new AudioBufferSourceNode(audio, { buffer })
-  source
-    .connect(new BiquadFilterNode(audio, { type, frequency, Q: 0.8 }))
-    .connect(new GainNode(audio, { gain: volume }))
-    .connect(audio.destination)
+  const filter = new BiquadFilterNode(audio, { type, frequency, Q: 0.8 })
+  filter.frequency.setValueAtTime(frequency, at)
+  filter.frequency.exponentialRampToValueAtTime(to, at + length)
+  source.connect(filter).connect(new GainNode(audio, { gain: volume })).connect(output)
   source.start(at)
+}
+
+/** One musical note that slides from `frequency` to `to`, with an optional wobble in Hz. */
+function note(at, { length, wave = 'sine', frequency, to = frequency, volume, wobble = 0 }, output) {
+  const source = new OscillatorNode(audio, { type: wave, frequency })
+  source.frequency.setValueAtTime(frequency, at)
+  source.frequency.exponentialRampToValueAtTime(to, at + length * 0.6)
+  if (wobble) {
+    const shake = new OscillatorNode(audio, { frequency: 24 })
+    shake.connect(new GainNode(audio, { gain: wobble })).connect(source.frequency)
+    shake.start(at)
+    shake.stop(at + length)
+  }
+  const level = new GainNode(audio, { gain: 0 })
+  level.gain.setValueAtTime(0, at)
+  level.gain.linearRampToValueAtTime(volume, at + 0.012)
+  level.gain.exponentialRampToValueAtTime(0.001, at + length)
+  source.connect(level).connect(output)
+  source.start(at)
+  source.stop(at + length)
 }
 
 const audible = () => soundOn.get() && audio?.state === 'running'
@@ -63,8 +92,50 @@ const CHIP_BREAK = [
 
 export function playBreak() {
   if (!audible()) return
+  // A small tick in the hand on phones that can; browsers allow it only after a tap.
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([18, 30, 12])
   CHIP_BREAK.forEach(([start, length, frequency, volume]) =>
     // Slight variation keeps it from sounding like the same recording every time.
     snap(audio.currentTime + start / 1000, { length: length / 1000, frequency: frequency * (0.92 + Math.random() * 0.16), volume: volume * 1.15 }),
   )
+}
+
+/** GAJAB's sounds, one per trick in content.js. `start` is in seconds; entries with `noise` are bursts, the rest are notes. */
+const flap = { noise: true, type: 'lowpass', frequency: 1100, to: 350, length: 0.15, volume: 1.1 }
+const stomp = { frequency: 170, to: 60, length: 0.24, volume: 0.8 }
+const thud = { noise: true, type: 'lowpass', frequency: 700, length: 0.09, volume: 0.8 }
+const GAJAB_SOUNDS = {
+  // "Hel-lo!"
+  wave: [{ start: 0, wave: 'triangle', frequency: 523, length: 0.2, volume: 0.4 }, { start: 0.15, wave: 'triangle', frequency: 784, length: 0.4, volume: 0.4 }],
+  // Two tiny pops, one per blink.
+  blink: [{ start: 0, frequency: 420, to: 1100, length: 0.08, volume: 0.5 }, { start: 0.28, frequency: 420, to: 1100, length: 0.08, volume: 0.5 }],
+  // A little fanfare.
+  celebrate: [523, 659, 784, 1047].map((frequency, i) => ({ start: i * 0.1, wave: 'triangle', frequency, length: i === 3 ? 0.6 : 0.18, volume: 0.4 })),
+  // Big soft ears flapping.
+  ear: [0, 0.2, 0.4, 0.6].map((start) => ({ ...flap, start })),
+  // An elephant's trumpet: short toot, long toot.
+  trunk: [
+    { start: 0, wave: 'sawtooth', frequency: 330, to: 480, length: 0.18, volume: 0.22, wobble: 20 },
+    { start: 0.17, wave: 'sawtooth', frequency: 440, to: 700, length: 0.7, volume: 0.26, wobble: 35 },
+  ],
+  // Ting-ting on the lenses.
+  glasses: [0, 0.16].flatMap((start) => [{ start, frequency: 2093, length: 0.5, volume: 0.3 }, { start, frequency: 3322, length: 0.3, volume: 0.14 }]),
+  // Whoosh, and up he goes.
+  cape: [{ start: 0, noise: true, frequency: 350, to: 2600, length: 0.7, volume: 1.6 }, { start: 0.05, frequency: 260, to: 900, length: 0.6, volume: 0.2 }],
+  // A bouncy belly.
+  tummy: [0, 0.17, 0.31].map((start, i) => ({ start, frequency: 190 + i * 40, to: 380 + i * 60, length: 0.2, volume: 0.7 - i * 0.18, wobble: 25 })),
+  // Heavy feet: left, right.
+  feet: [0, 0.4].flatMap((start) => [{ ...stomp, start }, { ...thud, start }]),
+  // A cheeky squeak.
+  tail: [{ start: 0, frequency: 700, to: 1500, length: 0.14, volume: 0.35 }, { start: 0.13, frequency: 1500, to: 850, length: 0.2, volume: 0.35 }],
+}
+
+let speaking
+export function playGajab(trick) {
+  if (!audible()) return
+  // A new tap cuts the last sound short, so quick tapping never piles up.
+  speaking?.gain.setTargetAtTime(0, audio.currentTime, 0.015)
+  speaking = new GainNode(audio, { gain: 0.8 })
+  speaking.connect(audio.destination)
+  GAJAB_SOUNDS[trick]?.forEach(({ start, noise, ...sound }) => (noise ? snap : note)(audio.currentTime + 0.01 + start, sound, speaking))
 }

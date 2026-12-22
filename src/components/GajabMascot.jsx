@@ -81,7 +81,7 @@ const Arm = ({ side, kind, packet }) => {
 }
 
 const Eye = ({ cx, cy, rx, ry, px, py, prx, pry }) => (
-  <g>
+  <g data-part="glasses">
     <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#f6f3f1" stroke={INK} strokeWidth="1.6" />
     <ellipse className="gj-pupil" cx={px} cy={py} rx={prx} ry={pry} fill="#000" />
     <ellipse className="gj-lid" cx={cx} cy={cy} rx={rx + 0.8} ry={ry + 0.8} fill={SKIN} stroke={INK} strokeWidth="1.6" />
@@ -119,22 +119,24 @@ function GajabMascot({ pose = 'idle', className = '', title, svgRef }) {
           <Line d="M100 168C92 176 80 192 72 208" strokeWidth="1.8" />
         </g>
 
-        <path className="gj-tail" fill={SHADE} stroke={INK} strokeWidth="2.4" d="M52 308C62 322 78 331 92 325C104 320 110 310 118 303L134 308C126 322 104 334 84 335C68 334 60 322 52 308Z" />
+        <path className="gj-tail" data-part="tail" fill={SHADE} stroke={INK} strokeWidth="2.4" d="M52 308C62 322 78 331 92 325C104 320 110 310 118 303L134 308C126 322 104 334 84 335C68 334 60 322 52 308Z" />
+        {/* The tail is thin, so an invisible, fatter copy makes it easy to tap. */}
+        <path data-part="tail" fill="none" stroke="transparent" strokeWidth="24" d="M58 314C66 326 80 332 94 328C104 324 110 316 118 308" />
 
-        <g className="gj-leg gj-leg-left">
+        <g className="gj-leg gj-leg-left" data-part="feet">
           <path fill={SKIN} stroke={INK} strokeWidth="2.4" d="M134 300C130 325 119 334 115 352C100 360 95 368 97 376C100 384 106 384 110 383C118 385 128 385 138 385C152 386 165 386 172 375C179 366 181 350 192 305" />
           <Shade d="M108 380C104 372 108 364 114 361M134 380C131 374 134 368 138 366" />
           <Line d="M110 383C107 373 110 365 118 361M138 385C133 377 136 369 142 366" />
           <Line d="M121 353C130 349 142 350 151 353" strokeWidth="1.6" />
         </g>
-        <g className="gj-leg gj-leg-right">
+        <g className="gj-leg gj-leg-right" data-part="feet">
           <path fill={SKIN} stroke={INK} strokeWidth="2.4" d="M215 305C220 330 223 347 232 368C238 380 245 383 253 383C262 383 264 380 268 382C278 384 284 383 289 379C297 382 303 376 302 368C300 357 292 350 286 347C284 330 279 318 270 298" />
           <Shade d="M260 364C268 369 270 377 266 381M285 359C292 364 293 374 289 379" />
           <Line d="M257 365C266 368 267 376 262 382M282 359C290 364 291 372 288 379" />
           <Line d="M260 353C268 349 277 348 286 348" strokeWidth="1.6" />
         </g>
 
-        <path fill={SKIN} d="M120 204C134 197 155 210 176 207L252 203C262 198 276 200 284 210C278 235 262 250 266 270C266 285 268 296 271 306L216 311C208 313 199 313 191 311L133 306C142 298 150 290 150 278L140 261L141 231Z" />
+        <path data-part="tummy" fill={SKIN} d="M120 204C134 197 155 210 176 207L252 203C262 198 276 200 284 210C278 235 262 250 266 270C266 285 268 296 271 306L216 311C208 313 199 313 191 311L133 306C142 298 150 290 150 278L140 261L141 231Z" />
         <Line d="M191 310C199 313 208 313 215 309" />
         {left === 'up' && <Line d="M120 214C136 226 142 246 146 270C149 286 140 298 134 304" />}
         {right === 'up' && <Line d="M283 214C270 226 262 246 264 268C264 284 267 294 270 300" />}

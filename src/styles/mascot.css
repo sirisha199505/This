@@ -64,6 +64,11 @@
 .is-trunk .gj-trunk { animation: gj-tickle 0.3s 3; }
 .is-trunk .gj-head { animation: gj-nod 0.45s 2; }
 
+.is-tummy .gj-all { animation: gj-jiggle 0.17s ease-in-out 4; }
+.is-tail .gj-tail { animation: gj-wag 0.2s ease-in-out 5; }
+@keyframes gj-jiggle { 50% { transform: scale(1.05, 0.96); } }
+@keyframes gj-wag { 50% { transform: rotate(-20deg); } }
+
 /* The climbing GAJAB. --climb pulls his limbs as the page scrolls; the keyframes keep him alive at rest. */
 .climber {
   rotate: calc(var(--climb, 0) * 4deg);

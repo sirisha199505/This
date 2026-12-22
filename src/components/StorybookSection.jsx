@@ -19,9 +19,9 @@ export default function StorybookSection({ id, as: Tag = 'section', labelledBy, 
   const active = useInView(ref, '10% 0px')
 
   useMotion(ref, ({ desktop }) => {
-    if (desktop && previousTheme) {
+    if (previousTheme) {
       gsap.from('[data-sheet]', {
-        rotateX: -16,
+        rotateX: desktop ? -16 : -9, // pages are longer on phones, so they need less tilt
         transformPerspective: 1600,
         transformOrigin: '50% 0%',
         ease: 'none',
@@ -44,7 +44,7 @@ export default function StorybookSection({ id, as: Tag = 'section', labelledBy, 
       <div data-sheet className="relative" style={{ '--divider': previousTheme && 'var(--text)' }}>
         <div className={`theme-${theme}`}>
           {previousTheme && <WavyTextDivider phrases={banner && phrases} />}
-          <div className={`page-colours relative lg:flex lg:flex-col lg:justify-center lg:pr-52 ${height} ${className}`}>{children}</div>
+          <div className={`page-colours relative lg:flex lg:flex-col lg:justify-center lg:pr-52 slim:pr-17 ${height} ${className}`}>{children}</div>
         </div>
       </div>
     </Tag>

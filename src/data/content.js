@@ -39,6 +39,9 @@ export const gajabTricks = {
   trunk: { pose: 'idle', line: 'Hehe! That tickles.', secret: true },
   glasses: { pose: 'idle', line: 'I see snacks.', secret: true },
   cape: { pose: 'jump', line: 'Up, up and a-crunch!', secret: true },
+  tummy: { pose: 'idle', line: 'Room for one more snack.' },
+  feet: { pose: 'walk', line: 'Stomp, stomp!' },
+  tail: { pose: 'idle', line: 'Hey, that’s my tail!' },
 }
 
 export const quiz = {

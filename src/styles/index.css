@@ -9,6 +9,9 @@
  * collateral. They are already first in each stack below, so once the files arrive
  * add an @font-face for each here and the whole site switches over.
  */
+/* Phones and tablets held upright: room for the slim chip ladder down the right edge. */
+@custom-variant slim (@media (width < 64rem) and (height >= 500px));
+
 @theme {
   --color-mustard: #f8c13b;
   --color-rust: #c14126;
@@ -177,6 +180,21 @@
   .cart-count { animation: cart-pop 0.35s var(--ease-crunch); }
 }
 
+/* Touch screens have no hover to bring a pack to life, so there it sways by itself. */
+@keyframes pack-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: translateY(-9px) rotate(1.6deg); }
+}
+@media (hover: none) {
+  .pack-sway { animation: pack-sway 3.4s ease-in-out infinite; }
+}
+
+/* Footer links: comfortable to tap, even while the page is still tilting in. */
+.storybook .crisp-link {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
 /* Product cards: hover, keyboard focus and tap all reveal the same thing. */
 .card-pack,
 .card-bit,
@@ -209,6 +227,13 @@
   }
 }
 
+@keyframes tap-prompt {
+  50% { transform: scale(1.08) rotate(-2deg); }
+}
+.tap-prompt {
+  animation: tap-prompt 0.9s ease-in-out infinite;
+}
+
 /* Intro. If scripts ever fail it hides itself, so it can never trap the page. */
 @keyframes intro-failsafe {
   to {
@@ -216,7 +241,7 @@
   }
 }
 .intro {
-  animation: intro-failsafe 0s 6s forwards;
+  animation: intro-failsafe 0s 10s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

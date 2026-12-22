@@ -42,7 +42,7 @@ function ProductCard({ product, onShowMore, compact = false, className = '' }) {
           }}
           className="card-pack block w-full"
         >
-          <ProductPack product={product} className="block w-full" />
+          <ProductPack product={product} className="pack-sway block w-full" />
         </button>
         <div id={panelId} className="card-panel absolute -inset-x-3 -bottom-6 lg:-inset-x-8 z-10 rounded-[1.8rem_1.4rem_2rem_1.5rem] theme-cream page-colours p-4 text-center">
           <FrontOfPack product={product} />

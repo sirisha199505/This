@@ -4,11 +4,12 @@ import Button from './Button.jsx'
 import Dialog from './Dialog.jsx'
 import GajabMascot from './GajabMascot.jsx'
 
-const W = 800
-const H = 520
+/** The play area: wide on big screens, tall on phones. Speeds are for the wide one and scale with height. */
+const WIDE = { width: 800, height: 520 }
+const TALL = { width: 420, height: 560 }
 const SECONDS = 30
 const MILESTONE = 10
-const BOWL = { width: 150, height: 62, y: H - 78 }
+const BOWL = { width: 130, fromBottom: 78 }
 const SNACKS = ['chip', 'makhana', 'shot']
 
 /** Turns the page's own snack drawings into images the canvas can draw. */
@@ -19,10 +20,10 @@ const loadSnack = (type) => {
   return image
 }
 
-const drawBowl = (ctx, x) => {
+const drawBowl = (ctx, x, y) => {
   ctx.beginPath()
-  ctx.moveTo(x - BOWL.width / 2, BOWL.y)
-  ctx.bezierCurveTo(x - 64, BOWL.y + 84, x + 64, BOWL.y + 84, x + BOWL.width / 2, BOWL.y)
+  ctx.moveTo(x - BOWL.width / 2, y)
+  ctx.bezierCurveTo(x - 64, y + 84, x + 64, y + 84, x + BOWL.width / 2, y)
   ctx.closePath()
   ctx.fillStyle = '#c14126'
   ctx.strokeStyle = '#14100e'
@@ -33,10 +34,11 @@ const drawBowl = (ctx, x) => {
 }
 
 /** Runs one round on a canvas. Returns a stop function. */
-function runRound(canvas, { onCatch, onTick, onEnd }) {
+function runRound(canvas, { width: W, height: H }, { onCatch, onTick, onEnd }) {
   const ctx = canvas.getContext('2d')
   const images = SNACKS.map(loadSnack)
   const keys = new Set()
+  const bowlY = H - BOWL.fromBottom
   let x = W / 2
   let falling = []
   let elapsed = 0
@@ -69,7 +71,7 @@ function runRound(canvas, { onCatch, onTick, onEnd }) {
     ctx.clearRect(0, 0, W, H)
     falling = falling.filter((s) => {
       s.y += s.speed * dt
-      if (s.y > BOWL.y - 12 && s.y < BOWL.y + 30 && Math.abs(s.x - x) < BOWL.width / 2) {
+      if (s.y > bowlY - 12 && s.y < bowlY + 30 && Math.abs(s.x - x) < BOWL.width / 2) {
         onCatch()
         return false
       }
@@ -80,7 +82,7 @@ function runRound(canvas, { onCatch, onTick, onEnd }) {
       ctx.restore()
       return s.y < H + 60
     })
-    drawBowl(ctx, x)
+    drawBowl(ctx, x, bowlY)
 
     onTick(Math.max(0, Math.ceil(SECONDS - elapsed)))
     if (elapsed >= SECONDS) onEnd()
@@ -104,6 +106,7 @@ function runRound(canvas, { onCatch, onTick, onEnd }) {
 
 export default function SnackGame({ onClose }) {
   const canvas = useRef(null)
+  const [field] = useState(() => (window.innerWidth < window.innerHeight && window.innerWidth < 700 ? TALL : WIDE))
   const [playing, setPlaying] = useState(false)
   const [score, setScore] = useState(0)
   const [time, setTime] = useState(SECONDS)
@@ -112,7 +115,7 @@ export default function SnackGame({ onClose }) {
 
   useEffect(() => {
     if (!playing) return
-    return runRound(canvas.current, {
+    return runRound(canvas.current, field, {
       onCatch: () => {
         setScore((s) => s + 1)
         playCrunch(4)
@@ -120,7 +123,7 @@ export default function SnackGame({ onClose }) {
       onTick: setTime,
       onEnd: () => setPlaying(false),
     })
-  }, [playing])
+  }, [playing, field])
 
   const start = () => {
     setScore(0)
@@ -130,22 +133,22 @@ export default function SnackGame({ onClose }) {
 
   return (
     <Dialog label="Catch the Crunch" onClose={onClose} className="theme-mustard page-colours">
-      <div className="mx-auto flex min-h-full max-w-5xl flex-col items-center justify-center gap-4 px-4 py-14">
-        <h2 className="shout text-center text-5xl text-rust lg:text-6xl">Catch the Crunch</h2>
-        <div className="flex w-full items-end justify-between px-2 text-2xl font-extrabold tabular-nums">
+      <div className="mx-auto flex min-h-full max-w-5xl flex-col items-center justify-center gap-2 px-4 py-6 sm:gap-4 sm:py-14">
+        <h2 className="shout px-10 text-center text-[2.6rem] text-rust sm:text-5xl lg:text-6xl">Catch the Crunch</h2>
+        <div className="flex w-full items-end justify-between whitespace-nowrap px-2 text-lg font-extrabold tabular-nums sm:text-2xl">
           <p>Caught: {score}</p>
-          <GajabMascot pose={cheering ? 'celebrate' : 'idle'} className="-mb-2 w-24 lg:w-28" />
+          <GajabMascot pose={cheering ? 'celebrate' : 'idle'} className="-mb-2 w-16 sm:w-24 lg:w-28" />
           <p>Time: {time}</p>
         </div>
-        <div className="relative w-full max-w-[calc((90dvh-19rem)*1.54)]">
-          <canvas ref={canvas} width={W} height={H} className="inked block w-full touch-none rounded-[2rem_1.5rem_2.2rem_1.6rem] bg-cream" aria-label="Game area: move the bowl with your mouse, finger or arrow keys" role="img" />
+        <div className="relative w-full" style={{ maxWidth: `calc((90dvh - ${field === TALL ? 13 : 19}rem) * ${field.width / field.height})` }}>
+          <canvas ref={canvas} width={field.width} height={field.height} className="inked block w-full touch-none rounded-[2rem_1.5rem_2.2rem_1.6rem] bg-cream" aria-label="Game area: move the bowl with your mouse, finger or arrow keys" role="img" />
           {!playing && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-4 text-center">
-              <p className="font-display text-2xl lg:text-3xl">
+              <p className="font-display text-xl sm:text-2xl lg:text-3xl">
                 {time === 0 ? `You caught ${score}!` : 'Slide the bowl. Catch the snacks. 30 seconds.'}
               </p>
               <Button onClick={start}>{time === 0 ? 'Play again' : 'Start'}</Button>
-              <p className="text-base">Use your mouse, finger or the arrow keys.</p>
+              <p className="text-base">{field === TALL ? 'Slide your finger to move the bowl.' : 'Use your mouse, finger or the arrow keys.'}</p>
             </div>
           )}
         </div>

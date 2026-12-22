@@ -15,7 +15,7 @@ export default function Header() {
           <img src="/logo.svg" alt={brand.fullName} width="99" height="60" className="h-15 w-auto" />
         </a>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-5 whitespace-nowrap max-lg:text-sm lg:gap-14">
+          <ul className="flex gap-5 whitespace-nowrap text-base lg:gap-10 lg:text-[1.45rem] xl:gap-14">
             {navSections.map(({ id, nav }) => (
               <li key={id}>
                 <a href={`#${id}`} aria-current={lit === id ? 'true' : undefined} className="crisp-link font-extrabold uppercase tracking-wide">
@@ -26,7 +26,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-          <Button href="#shop" className="min-h-11 whitespace-nowrap px-5 text-base max-[22rem]:px-4! uppercase lg:px-7">Shop Now</Button>
+          <Button href="#shop" className="min-h-11 whitespace-nowrap px-5 text-base max-[22rem]:px-4! uppercase lg:px-7 lg:text-xl">Shop Now</Button>
           <CartButton />
         </div>
       </div>

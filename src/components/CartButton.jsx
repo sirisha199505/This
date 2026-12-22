@@ -11,7 +11,7 @@ export default function CartButton() {
         aria-haspopup="dialog"
         aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`}
         onClick={() => cartOpen.set(true)}
-        className="relative grid size-11 shrink-0 place-items-center rounded-full bg-mustard text-berry transition-transform duration-200 ease-crunch hover:scale-110 active:scale-95"
+        className="relative grid size-11 shrink-0 lg:size-12 place-items-center rounded-full bg-mustard text-berry transition-transform duration-200 ease-crunch hover:scale-110 active:scale-95"
       >
         <Icon name="cart" />
         {count > 0 && (

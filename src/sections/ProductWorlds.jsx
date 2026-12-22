@@ -26,7 +26,7 @@ const Heading = ({ category, id, className = '' }) => (
 const SoloWorld = ({ category, titleId, children }) => {
   const [product] = category.products
   return (
-    <div className={`grid items-center gap-10 lg:gap-6 ${children ? 'lg:grid-cols-[25vw_minmax(0,1fr)_auto]' : 'lg:grid-cols-[1fr_auto]'}`}>
+    <div className={`grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:gap-6 ${children ? 'lg:grid-cols-[25vw_minmax(0,1fr)_auto]' : 'lg:grid-cols-[1fr_auto]'}`}>
       <div>
         <Heading category={category} id={titleId} />
         <p className="mt-5 font-display text-3xl text-accent">{product.flavour}</p>
@@ -44,6 +44,7 @@ const SoloWorld = ({ category, titleId, children }) => {
 const MakhanaWorld = (props) => (
   <>
     <FloatingIngredients items={[['makhana', 52, 12, 90], ['makhana', 47, 66, 60], ['makhana', 82, 78, 74], ['makhana', 80, 8, 54]]} className="max-lg:hidden" />
+    <FloatingIngredients items={[['makhana', 74, 5, 50], ['makhana', 3, 56, 56], ['makhana', 68, 91, 62], ['makhana', 5, 88, 40]]} className="lg:hidden" />
     <SoloWorld {...props} />
   </>
 )
@@ -54,7 +55,7 @@ const ChipsWorld = ({ category, titleId }) => (
       <Heading category={category} id={titleId} />
       <Photo name="chipSnap" alt="A crispy chip snapped in two, crumbs flying" width={1200} height={675} className="mt-8 aspect-video w-full rounded-[3rem_2.2rem_3.4rem_2.4rem] object-cover lg:mt-6 lg:max-h-[38svh]" />
     </div>
-    <div className={`${SHELF} -mx-5 sm:mx-0 sm:grid-cols-2 lg:pt-6 lg:[--card:25svh]`}>
+    <div className={`${SHELF} -mx-5 max-sm:slim:-mr-17 sm:mx-0 sm:grid-cols-2 lg:pt-6 lg:[--card:25svh]`}>
       {category.products.map((p) => (
         <div key={p.id} data-reveal className={SLOT}>
           <ProductCard product={p} onShowMore={openProduct} />
@@ -67,7 +68,7 @@ const ChipsWorld = ({ category, titleId }) => (
 const PuffsWorld = (props) => (
   <SoloWorld {...props}>
     {/* Fills the space between the words and the pack, his bowl tucked just behind it. */}
-    <CapedGajab className="w-[min(92vw,34rem)] justify-self-center max-lg:order-2 lg:-mr-[4vw] lg:w-[min(100%+4vw,92svh)] lg:self-end lg:justify-self-end" />
+    <CapedGajab className="w-full max-w-[34rem] justify-self-center lg:max-w-none max-lg:order-2 lg:-mr-[4vw] lg:w-[min(100%+4vw,92svh)] lg:self-end lg:justify-self-end" />
   </SoloWorld>
 )
 

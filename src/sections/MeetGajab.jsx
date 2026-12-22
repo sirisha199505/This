@@ -6,10 +6,10 @@ import SpeechBubble from '../components/SpeechBubble.jsx'
 import StorybookSection from '../components/StorybookSection.jsx'
 import { gajabTricks } from '../data/content.js'
 import { useEyeFollow } from '../hooks/usePointer.js'
-import { playCrunch } from '../lib/sound.js'
+import { playGajab, unlockSound } from '../lib/sound.js'
 
 const tricks = Object.keys(gajabTricks)
-const buttons = tricks.filter((t) => !gajabTricks[t].secret)
+const buttons = tricks.filter((t) => gajabTricks[t].label)
 const secrets = tricks.filter((t) => gajabTricks[t].secret)
 
 /** GAJAB on stage: tap parts of him, use the buttons, or press him repeatedly by keyboard. */
@@ -28,7 +28,7 @@ function GajabStage() {
 
   const perform = useCallback((name) => {
     setTrick(name)
-    playCrunch(3)
+    unlockSound().then(() => playGajab(name)) // the first tap on a phone is also what allows sound
     if (gajabTricks[name].secret) setFound((f) => (f.includes(name) ? f : [...f, name]))
   }, [])
 

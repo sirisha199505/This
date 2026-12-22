@@ -24,7 +24,7 @@ const Sparks = ({ className }) => (
 const Badges = () => (
   <ul className="flex divide-x-2 divide-berry/30">
     {heroBadges.map(({ icon, lines }) => (
-      <li key={icon} className="whitespace-nowrap px-4 text-center font-extrabold leading-tight first:pl-0 sm:px-7">
+      <li key={icon} className="whitespace-nowrap px-4 max-[22rem]:px-2 max-[22rem]:text-sm text-center font-extrabold leading-tight first:pl-0 sm:px-7">
         <span className="mx-auto mb-1.5 grid size-14 place-items-center rounded-[1.4rem] bg-mustard/35">
           <Icon name={icon} className="size-8" />
         </span>
@@ -50,7 +50,7 @@ export default function HeroSection() {
 
         <div className="relative z-10 lg:max-w-[46%]">
           <div className="relative w-fit origin-left -rotate-6">
-            <h1 id="hero-title" className="shout whitespace-nowrap max-[22rem]:text-[3.4rem]! text-[clamp(3.6rem,min(7.6vw,13.5svh),9rem)]">
+            <h1 id="hero-title" className="shout whitespace-nowrap max-[24.5rem]:text-[calc((100vw-5.5rem)/5.25)]! text-[clamp(3.6rem,min(7.6vw,13.5svh),9rem)]">
               Healthy <br />
               Snacking, <br />
               <span className="text-rust">Thoda Hatke!</span>
