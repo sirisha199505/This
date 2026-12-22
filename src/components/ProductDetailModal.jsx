@@ -48,7 +48,7 @@ export default function ProductDetailModal({ selection, onSelect, onClose }) {
       origin={from && { x: from.left + from.width / 2, y: from.top + from.height / 2 }}
       className="theme-cream page-colours"
     >
-      <div className="grid min-h-full lg:grid-cols-[5fr_6fr]">
+      <div className="grid min-h-full grid-cols-[minmax(0,1fr)] lg:grid-cols-[5fr_6fr]">
         <div className={`theme-${getSection(category.id).theme === 'cream' ? 'mustard' : getSection(category.id).theme} page-colours relative grid place-items-center overflow-hidden px-6 py-10 lg:sticky lg:top-0 lg:h-[calc(90dvh-6px)]`}>
           <FloatingIngredients
             items={[

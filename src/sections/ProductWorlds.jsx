@@ -26,18 +26,16 @@ const Heading = ({ category, id, className = '' }) => (
 const SoloWorld = ({ category, titleId, children }) => {
   const [product] = category.products
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+    <div className={`grid items-center gap-10 lg:gap-6 ${children ? 'lg:grid-cols-[25vw_minmax(0,1fr)_auto]' : 'lg:grid-cols-[1fr_auto]'}`}>
       <div>
         <Heading category={category} id={titleId} />
         <p className="mt-5 font-display text-3xl text-accent">{product.flavour}</p>
         <Claims items={product.claims} className="mt-3" />
         <ProductBuy product={product} look="mustard" className="mt-6" />
       </div>
-      <div className="flex flex-col-reverse items-center gap-10 lg:flex-row lg:items-end lg:gap-14">
-        {children}
-        <div data-reveal className="w-[min(56vw,15rem)] lg:w-[36svh]">
-          <ProductCard product={product} onShowMore={openProduct} compact className="[--card:100%]" />
-        </div>
+      {children}
+      <div data-reveal className="relative w-[min(56vw,15rem)] justify-self-center max-lg:order-1 lg:w-[36svh]">
+        <ProductCard product={product} onShowMore={openProduct} compact className="[--card:100%]" />
       </div>
     </div>
   )
@@ -68,7 +66,8 @@ const ChipsWorld = ({ category, titleId }) => (
 
 const PuffsWorld = (props) => (
   <SoloWorld {...props}>
-    <CapedGajab className="w-[min(80vw,24rem)] lg:w-[min(24vw,44svh)]" />
+    {/* Fills the space between the words and the pack, his bowl tucked just behind it. */}
+    <CapedGajab className="w-[min(92vw,34rem)] justify-self-center max-lg:order-2 lg:-mr-[4vw] lg:w-[min(100%+4vw,92svh)] lg:self-end lg:justify-self-end" />
   </SoloWorld>
 )
 
