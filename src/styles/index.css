@@ -241,7 +241,7 @@
   }
 }
 .intro {
-  animation: intro-failsafe 0s 10s forwards;
+  animation: intro-failsafe 0s 15s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

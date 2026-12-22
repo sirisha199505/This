@@ -29,11 +29,24 @@ export function prepareSound() {
     unlockSound().then(() => {
       if (audio.state !== 'running') return
       stop()
+      wakeSpeakers()
       if (owedBreak) playBreak()
     })
   GESTURES.forEach((name) => window.addEventListener(name, unlock))
   unlock()
   return stop
+}
+
+/**
+ * Bluetooth and laptop speakers doze off and swallow the first moment of a sound, which
+ * can be a whole chip crack. An inaudible hum for a few seconds has them awake in time.
+ */
+export function wakeSpeakers() {
+  if (!audible()) return
+  const hum = new OscillatorNode(audio, { frequency: 30 })
+  hum.connect(new GainNode(audio, { gain: 0.001 })).connect(audio.destination)
+  hum.start()
+  hum.stop(audio.currentTime + 12)
 }
 
 export function toggleSound() {
@@ -96,6 +109,8 @@ export function playCrunch(snaps = 9) {
 const CHIP_BREAK = [
   [0, 9, 5200, 1], [0, 16, 2600, 0.9], [7, 7, 6400, 0.7], [13, 12, 3400, 1], [21, 6, 7200, 0.6], [29, 10, 4300, 0.75],
   [44, 5, 5800, 0.35], [63, 7, 3900, 0.3], [88, 4, 6900, 0.22], [121, 5, 5100, 0.16], [168, 4, 7400, 0.1],
+  // The halves pull apart and crumbs scatter.
+  [240, 9, 4600, 0.5], [278, 6, 6200, 0.38], [325, 10, 3700, 0.42], [372, 5, 6800, 0.28], [425, 7, 5000, 0.22], [490, 4, 7000, 0.12],
 ]
 
 export function playBreak() {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion, useMotion } from '../lib/motion.js'
-import { playBreak, soundIsBlocked, unlockSound } from '../lib/sound.js'
+import { playBreak, soundIsBlocked, unlockSound, wakeSpeakers } from '../lib/sound.js'
 import Photo from './Photo.jsx'
 
 const HALVES = [
@@ -20,7 +20,7 @@ const JOINED = { chipLeft: 8, chipRight: 6.7 }
 const STAGE = 'absolute left-1/2 top-1/2 w-[max(112vw,199vh)] max-w-none -translate-x-1/2 -translate-y-1/2 portrait:w-[max(122svh,190vw)] portrait:-rotate-[58deg]'
 
 /** Phones stay silent until tapped, so there the chip waits this long for a tap, then breaks by itself. */
-const TAP_WAIT = 3500
+const TAP_WAIT = 8000
 const wantsTap = () => window.matchMedia('(pointer: coarse)').matches && soundIsBlocked()
 
 /** Resolves when the photos can be painted, or after a moment so a slow network never holds the page. */
@@ -77,6 +77,7 @@ export default function CrunchIntro({ onDone }) {
       .to('.intro-chip-layer', { x: apart, y: rise, rotate: (i) => side(i) * 6, duration: 0.9, ease: 'power3.in' }, 1.3)
       .from(document.querySelectorAll('[data-intro-pop]'), { scale: 0.4, rotate: -14, duration: 0.55, ease: 'back.out(2)', stagger: 0.08 }, 1.9)
 
+    wakeSpeakers()
     let alive = true
     photosReady(gsap.utils.toArray('.intro-chip')).then(() => alive && tl.play())
     return () => {
